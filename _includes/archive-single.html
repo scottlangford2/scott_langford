@@ -47,7 +47,7 @@
           status lives in its own `article` flag. Avoids Jekyll's reserved
           `published` key.{% endcomment %}
           {% if post.article %}
-          <p class="page__meta">Published in <i>{{ post.venue }}</i>{% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}{% if post.metric %} &middot; Citation Impact: {{ post.metric }}{% endif %}</p>
+          <p class="page__meta">{% if post.forthcoming %}Forthcoming in <i>{{ post.venue }}</i>{% else %}Published in <i>{{ post.venue }}</i>{% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}{% endif %}{% if post.metric %} &middot; Citation Impact: {{ post.metric }}{% endif %}</p>
           {% else %}
           <p class="page__meta"><i>{{ post.venue }}</i></p>
           {% endif %}
@@ -56,7 +56,9 @@
         {% endif %}
 
     {% if post.excerpt and site.read_more != 'enabled' %}
-    {% if post.collection == 'research' %}
+    {% if post.collection == 'research' and post.path contains '/WP_' %}
+    <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+    {% elsif post.collection == 'research' %}
     <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | strip_html | truncatewords: 45 }}</p>
     {% else %}
     <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
