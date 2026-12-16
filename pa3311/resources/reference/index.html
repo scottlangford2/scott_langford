@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Function Reference — Analytical Techniques</title>
+<meta name="description" content="A one-page Excel function cheat sheet for PA 3311: every function the course uses, grouped by task, with what it returns and a quick example.">
+<link rel="stylesheet" href="../assets/resources.css">
+<style>
+  .print{float:right;font-size:.85rem}
+  @media print{
+    .r-header,.print,footer,.noprint{display:none!important}
+    body{background:#fff}
+    main{max-width:none;padding:0}
+    h2{page-break-after:avoid}
+    table{font-size:.8rem}
+  }
+</style>
+</head>
+<body>
+<header class="r-header">
+  <div class="in">
+    <h1>Excel Function Reference</h1>
+    <p class="sub">Analytical Techniques &middot; PA 3311</p>
+    <a href="../">&larr; All resources</a>
+  </div>
+</header>
+
+<main>
+<p class="lead">Every Excel function this course uses, on one page. <a class="btn print noprint" href="#" onclick="window.print();return false;">Print this card</a>
+Start every formula with <code>=</code>. Ranges look like <code>B2:B100</code>; lock a reference with <code>$</code>
+(<code>$B$2</code>) so it doesn't slide when you drag. Full walkthroughs are in the <a href="../excel/">Excel how-to guides</a>.</p>
+
+<h2>Summarize a variable <span class="tag">M2</span></h2>
+<table>
+<thead><tr><th>Function</th><th>Returns</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>AVERAGE(range)</code></td><td>Mean</td><td><code>=AVERAGE(B2:B100)</code></td></tr>
+<tr><td><code>MEDIAN(range)</code></td><td>Middle value (compare to mean to spot skew)</td><td><code>=MEDIAN(B2:B100)</code></td></tr>
+<tr><td><code>MODE.SNGL(range)</code></td><td>Most common value</td><td><code>=MODE.SNGL(B2:B100)</code></td></tr>
+<tr><td><code>STDEV.S(range)</code></td><td><strong>Sample</strong> standard deviation (use this)</td><td><code>=STDEV.S(B2:B100)</code></td></tr>
+<tr><td><code>VAR.S(range)</code></td><td>Sample variance (= SD&sup2;)</td><td><code>=VAR.S(B2:B100)</code></td></tr>
+<tr><td><code>MIN</code> / <code>MAX(range)</code></td><td>Smallest / largest value</td><td><code>=MAX(B2:B100)</code></td></tr>
+<tr><td><code>QUARTILE.INC(range, q)</code></td><td>Quartile (q = 1 or 3); Q3&minus;Q1 = IQR, for outliers</td><td><code>=QUARTILE.INC(B2:B100,3)</code></td></tr>
+<tr><td><code>COUNT(range)</code></td><td>How many <em>numbers</em> are in the range</td><td><code>=COUNT(B2:B100)</code></td></tr>
+<tr><td><code>COUNTA(range)</code></td><td>How many non-blank cells (text included)</td><td><code>=COUNTA(A2:A100)</code></td></tr>
+<tr><td><code>COUNTIF(range, test)</code></td><td>How many cells meet a condition</td><td><code>=COUNTIF(C2:C100,"Metro")</code></td></tr>
+<tr><td><code>SUMIF(range, test, sumrange)</code></td><td>Total of cells meeting a condition</td><td><code>=SUMIF(C2:C100,"Metro",B2:B100)</code></td></tr>
+</tbody>
+</table>
+
+<h2>Standardize &amp; the normal curve <span class="tag">M3</span></h2>
+<table>
+<thead><tr><th>Function</th><th>Returns</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>STANDARDIZE(x, mean, sd)</code></td><td>A z-score (how many SDs from the mean)</td><td><code>=STANDARDIZE(A2,$G$1,$G$2)</code></td></tr>
+<tr><td><code>NORM.DIST(x, mean, sd, TRUE)</code></td><td>Proportion <em>below</em> x on a normal curve</td><td><code>=NORM.DIST(A2,$G$1,$G$2,TRUE)</code></td></tr>
+<tr><td><code>NORM.S.DIST(z, TRUE)</code></td><td>Proportion below a z-score (standard normal)</td><td><code>=NORM.S.DIST(1.5,TRUE)</code></td></tr>
+<tr><td><code>NORM.INV(p, mean, sd)</code></td><td>The x value at percentile p (the reverse)</td><td><code>=NORM.INV(0.9,$G$1,$G$2)</code></td></tr>
+<tr><td><code>NORM.S.INV(p)</code></td><td>The z-score at percentile p</td><td><code>=NORM.S.INV(0.975)</code> &rarr; 1.96</td></tr>
+</tbody>
+</table>
+
+<h2>Confidence intervals <span class="tag">M4</span></h2>
+<table>
+<thead><tr><th>Function</th><th>Returns</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>CONFIDENCE.T(alpha, sd, n)</code></td><td>Margin of error for a mean (alpha = 0.05 for 95%)</td><td><code>=CONFIDENCE.T(0.05,G2,G3)</code></td></tr>
+<tr><td><code>T.INV.2T(alpha, df)</code></td><td>Critical t value (two-tailed)</td><td><code>=T.INV.2T(0.05,99)</code></td></tr>
+</tbody>
+</table>
+<div class="callout">A 95% CI is <code>mean &plusmn; CONFIDENCE.T(0.05, sd, n)</code>. Report it as a range, e.g. "$280 to $320."</div>
+
+<h2>Compare averages (t-tests) <span class="tag">M5&ndash;M6</span></h2>
+<table>
+<thead><tr><th>Function</th><th>Returns</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>T.TEST(range1, range2, tails, type)</code></td><td>A t-test <strong>p-value</strong></td><td><code>=T.TEST(A2:A50,B2:B50,2,3)</code></td></tr>
+</tbody>
+</table>
+<div class="callout"><strong>The arguments:</strong> <code>tails</code> = <strong>2</strong> (two-tailed, the default).
+<code>type</code> = <strong>1</strong> paired, <strong>2</strong> two-sample equal variance, <strong>3</strong> two-sample
+unequal variance (the safe choice for independent groups). Prefer the <strong>Data Analysis &rarr; t-Test</strong> tool
+when you also want the means and the t statistic, not just the p-value. See the
+<a href="../which-test/">decision guide</a> for picking type.</div>
+
+<h2>Relationships (correlation &amp; regression) <span class="tag">M7</span></h2>
+<table>
+<thead><tr><th>Function</th><th>Returns</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>CORREL(rangeX, rangeY)</code></td><td>Correlation r (&minus;1 to 1): strength + direction</td><td><code>=CORREL(A2:A100,B2:B100)</code></td></tr>
+<tr><td><code>SLOPE(y, x)</code></td><td>Regression slope (change in Y per unit X)</td><td><code>=SLOPE(B2:B100,A2:A100)</code></td></tr>
+<tr><td><code>INTERCEPT(y, x)</code></td><td>Regression intercept</td><td><code>=INTERCEPT(B2:B100,A2:A100)</code></td></tr>
+<tr><td><code>RSQ(y, x)</code></td><td>R&sup2; &mdash; share of Y's variation explained</td><td><code>=RSQ(B2:B100,A2:A100)</code></td></tr>
+<tr><td><code>FORECAST.LINEAR(x, y, xrange)</code></td><td>Predicted Y at a new X</td><td><code>=FORECAST.LINEAR(500,B2:B100,A2:A100)</code></td></tr>
+</tbody>
+</table>
+<div class="callout">For <strong>multiple</strong> regression (more than one predictor), use <strong>Data Analysis &rarr;
+Regression</strong> and select several adjacent X columns &mdash; the functions above are for one predictor.</div>
+
+<h2>Everyday helpers</h2>
+<table>
+<thead><tr><th>Function</th><th>Returns</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>IF(test, ifTrue, ifFalse)</code></td><td>One of two values based on a test</td><td><code>=IF(B2&gt;500,"high","low")</code></td></tr>
+<tr><td><code>ROUND(x, digits)</code></td><td>Round to n decimals (display only &mdash; don't round mid-calculation)</td><td><code>=ROUND(B2,2)</code></td></tr>
+<tr><td><code>ABS(x)</code></td><td>Absolute value</td><td><code>=ABS(B2-C2)</code></td></tr>
+<tr><td><code>XLOOKUP(key, keys, returns)</code></td><td>Look up a matching value (newer Excel)</td><td><code>=XLOOKUP("Austin",A:A,B:B)</code></td></tr>
+</tbody>
+</table>
+
+<div class="callout warn"><strong>Three traps to remember:</strong> use <code>STDEV.S</code>/<code>VAR.S</code> (sample, not
+<code>.P</code>); lock fixed references with <code>$</code> before dragging; and a small p-value means a result is
+likely <em>real</em>, never that it's <em>large</em> or <em>causal</em>.</div>
+
+</main>
+<footer>PA 3311 Analytical Techniques &middot; Dr. W. Scott Langford &middot; Texas State University.</footer>
+</body>
+</html>

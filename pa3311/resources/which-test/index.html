@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Test Do I Use? — Analytical Techniques</title>
+<meta name="description" content="An interactive decision guide for PA 3311: answer a couple of questions and find the right statistical test, with the Excel steps and a course example.">
+<link rel="stylesheet" href="../assets/resources.css">
+<style>
+  .wiz{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin:16px 0;
+       box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .wiz .q{font-size:1.15rem;font-weight:700;color:var(--maroon);margin:0 0 14px}
+  .opt{display:block;width:100%;text-align:left;background:var(--soft);border:1px solid var(--line);
+       border-radius:10px;padding:14px 16px;margin:8px 0;font-size:1rem;cursor:pointer;color:var(--ink);
+       transition:background .08s,border-color .08s}
+  .opt:hover{background:var(--tint);border-color:var(--gold)}
+  .crumbs{font-size:.85rem;color:#777;margin:0 0 10px;min-height:1.2em}
+  .crumbs span{color:var(--gold);font-weight:600}
+  .result .rtest{font-size:1.4rem;color:var(--maroon);font-weight:700;margin:0 0 2px}
+  .result .rmod{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gold);font-weight:700;margin:0 0 12px}
+  .result p{margin:8px 0}
+  .ctrls{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+  .ctrls button{background:#fff;border:1px solid var(--maroon);color:var(--maroon);border-radius:8px;
+                padding:8px 14px;font-size:.9rem;font-weight:600;cursor:pointer}
+  .ctrls button:hover{background:var(--maroon);color:#fff}
+  .nojs{background:#fbecec;border-left:4px solid var(--bad);padding:10px 14px;border-radius:6px}
+</style>
+</head>
+<body>
+<header class="r-header">
+  <div class="in">
+    <h1>Which Test Do I Use?</h1>
+    <p class="sub">Analytical Techniques &middot; PA 3311</p>
+    <a href="../">&larr; All resources</a>
+  </div>
+</header>
+
+<main>
+<p class="lead">Choosing the right test is the skill the whole course builds toward &mdash; and the one students most
+often get wrong (using an independent-samples test when the data is actually paired). Answer a couple of questions
+below and you'll land on the right test, with the Excel steps and a course example. The full map is in the table
+underneath.</p>
+
+<div id="wiz" class="wiz" aria-live="polite">
+  <noscript><p class="nojs">This picker needs JavaScript. Use the decision table below instead &mdash; it has the same logic.</p></noscript>
+</div>
+
+<h2>The whole map, at a glance</h2>
+<table>
+<thead><tr><th>Your goal</th><th>The situation</th><th>Test</th><th>Module</th></tr></thead>
+<tbody>
+<tr><td>Summarize one variable</td><td>Just describe its center, spread, shape</td><td>Descriptive statistics + histogram</td><td>M2</td></tr>
+<tr><td>Place one value in a distribution</td><td>How unusual is this city?</td><td>z-score</td><td>M3</td></tr>
+<tr><td>Compare an average to a number</td><td>Is the average different from a target/benchmark?</td><td>One-sample t-test</td><td>M5</td></tr>
+<tr><td>Compare two groups</td><td><strong>Two separate groups</strong> (Metro vs. Non-Metro)</td><td>Independent-samples t-test</td><td>M5</td></tr>
+<tr><td>Compare two times</td><td><strong>Same units measured twice</strong> (2019 vs. 2023; before/after)</td><td>Paired-samples t-test</td><td>M6</td></tr>
+<tr><td>Strength of a relationship</td><td>Do two numeric variables move together?</td><td>Correlation (r)</td><td>M7</td></tr>
+<tr><td>Predict / hold constant</td><td>Predict Y from X, or control for other factors</td><td>Regression</td><td>M7</td></tr>
+</tbody>
+</table>
+
+<div class="callout"><strong>The question that trips everyone:</strong> for two sets of numbers, ask &mdash; are these
+the <em>same</em> units measured twice (&rarr; <strong>paired</strong>), or <em>different</em> units in two groups
+(&rarr; <strong>independent</strong>)? Get that one right and Module 6 is easy.</div>
+
+<p>Once you know the test, the <a href="../excel/">Excel how-to guides</a> show the steps, and the
+<a href="../practice/">practice engine</a> lets you drill it.</p>
+
+</main>
+<footer>PA 3311 Analytical Techniques &middot; Dr. W. Scott Langford &middot; Texas State University.</footer>
+<script src="which-test.js"></script>
+</body>
+</html>
